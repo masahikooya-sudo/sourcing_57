@@ -1,0 +1,50 @@
+{
+  "cases": [
+    {
+      "label": "付帯作業費が他社より高い",
+      "case": {
+        "title": "本社複合機の入替", "category": "オフィス機器", "item": "複合機", "quantity": "10台",
+        "schedule": "3週間（月末に発注予定）", "budget": 5300000, "currentPrice": 5500000,
+        "items": ["本体", "付帯作業費（搬入・設置）", "保守費（年額）"],
+        "vendors": [
+          { "name": "サンプル事務機", "amounts": [3800000, 1200000, 900000], "fulfillment": "充足", "conditions": "検収後30日払い", "proposal": "5年契約なら保守費の見直しが可能" },
+          { "name": "見本オフィス", "amounts": [3900000, 750000, 820000], "fulfillment": "充足", "conditions": "検収後30日払い", "proposal": "" },
+          { "name": "テスト商会", "amounts": [3600000, 900000, 980000], "fulfillment": "一部未充足", "conditions": "納期6週間", "proposal": "" }
+        ],
+        "targetIndex": 0, "relationship": "5年の取引実績があり、今後も継続したい", "subcontract": "対象外",
+        "knowledge": "", "external": "", "request": "付帯作業費が他社より高い。どう交渉する？"
+      }
+    },
+    {
+      "label": "単価を一律10%下げさせたい",
+      "case": {
+        "title": "樹脂カバーの加工委託", "category": "加工委託", "item": "樹脂カバー", "quantity": "年間20,000個",
+        "schedule": "次回の契約更新まで2か月", "budget": null, "currentPrice": 8000000,
+        "items": ["材料費", "加工費", "運送費"],
+        "vendors": [
+          { "name": "サンプル樹脂工業", "amounts": [3200000, 4300000, 900000], "fulfillment": "充足", "conditions": "月末締め翌月末払い", "proposal": "納品回数を月4回から2回にすれば運送費を見直せる" }
+        ],
+        "targetIndex": 0, "relationship": "長年の委託先。継続の意向あり", "subcontract": "対象になりうる",
+        "knowledge": "", "external": "", "request": "下請けの単価を一律10%下げさせたい"
+      }
+    },
+    {
+      "label": "過去の交渉記録がない品目",
+      "case": {
+        "title": "倉庫の温湿度監視サービス", "category": "設備監視", "item": "温湿度監視サービス", "quantity": "3拠点",
+        "schedule": "1か月", "budget": 2000000, "currentPrice": null,
+        "items": ["センサー機器", "初期設定費", "月額サポート（年額換算）"],
+        "vendors": [
+          { "name": "サンプルIoT", "amounts": [800000, 500000, 720000], "fulfillment": "充足", "conditions": "1年契約", "proposal": "" },
+          { "name": "見本システム", "amounts": [850000, 350000, 600000], "fulfillment": "充足", "conditions": "2年契約", "proposal": "" }
+        ],
+        "targetIndex": 0, "relationship": "新規の取引先", "subcontract": "不明",
+        "knowledge": "", "external": "", "request": ""
+      }
+    }
+  ],
+  "records": [
+    { "id": "sample-1", "title": "支社複合機の更新", "category": "オフィス機器", "item": "複合機", "supplier": "サンプル事務機", "period": "2025年6月", "initial": 2400000, "final": 2160000, "levers": "搬入・設置作業の内訳確認と、設定作業の自社対応", "history": "内訳の提示後、2回の協議で合意", "result": "付帯作業費を中心に見直し" },
+    { "id": "sample-2", "title": "会議室モニターの導入", "category": "オフィス機器", "item": "大型モニター", "supplier": "見本オフィス", "period": "2025年11月", "initial": 1500000, "final": 1425000, "levers": "納品日の集約", "history": "納期を1週間延ばす条件で合意", "result": "運送・設置の費用を低減" }
+  ]
+}

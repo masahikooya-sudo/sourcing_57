@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>価格交渉ノウハウ提案</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>価格交渉ノウハウ提案</h1>
+  <nav aria-label="画面の切り替え">
+    <button type="button" data-view="plan" aria-current="page">提案をつくる</button>
+    <button type="button" data-view="records">交渉記録</button>
+  </nav>
+</header>
+
+<main id="view-plan" class="plan">
+  <form id="case-form" novalidate>
+    <div class="samples">
+      <span>サンプルで試す</span>
+      <div id="sample-buttons"></div>
+    </div>
+    <p id="sample-note" class="note" hidden>サンプルデータを表示しています。過去の交渉記録もサンプル用のものを使います。
+      <button type="button" class="link" id="clear">消して自分の案件を入力する</button></p>
+
+    <fieldset>
+      <legend>案件</legend>
+      <label class="wide">案件名（必須）<input name="title" required></label>
+      <label>カテゴリ<input name="category" list="categories"></label>
+      <label>品目<input name="item"></label>
+      <label>数量<input name="quantity"></label>
+      <label>交渉に使える期間<input name="schedule"></label>
+      <label>予算（円）<input name="budget" inputmode="numeric" class="num"></label>
+      <label>現行契約の金額（円）<input name="currentPrice" inputmode="numeric" class="num"></label>
+      <datalist id="categories"></datalist>
+    </fieldset>
+
+    <fieldset>
+      <legend>見積比較</legend>
+      <p class="hint wide">金額は税抜・税込をそろえて円で入力します。回答がない費目は空欄にしてください。</p>
+      <div class="table-scroll wide"><table id="quotes"></table></div>
+      <div class="row wide">
+        <button type="button" id="add-item">費目を追加</button>
+        <button type="button" id="add-vendor">取引先を追加</button>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>相談内容</legend>
+      <label class="wide">交渉で困っていること・要望<textarea name="request" rows="2"></textarea></label>
+      <label class="wide">中小受託取引適正化法（旧下請法）
+        <select name="subcontract"><option>不明</option><option>対象になりうる</option><option>対象外</option></select></label>
+    </fieldset>
+
+    <details>
+      <summary>補足情報（任意）</summary>
+      <div class="stack">
+        <label>交渉相手との関係・継続意向<textarea name="relationship" rows="2"></textarea></label>
+        <label>社内ルール・交渉の型（No.58 の検索結果を貼り付け）<textarea name="knowledge" rows="4"></textarea></label>
+        <label>公的な価格指数など（資料名と発行時期も記入）<textarea name="external" rows="3"></textarea></label>
+      </div>
+    </details>
+
+    <div class="submit">
+      <label class="check"><input type="checkbox" id="use-ai"> <span>AIで詳しく書く</span></label>
+      <button type="submit" class="primary" id="submit">提案をつくる</button>
+      <p id="ai-note" class="hint"></p>
+    </div>
+    <p id="form-error" class="error" role="alert" hidden></p>
+  </form>
+
+  <section id="result" aria-label="提案" tabindex="-1">
+    <div id="empty" class="empty">
+      <h2>まだ提案はありません</h2>
+      <p>案件と見積を入力して「提案をつくる」を押すと、目標価格・費目別の交渉材料・進め方・トーク例がここに出ます。</p>
+    </div>
+    <div id="output" hidden>
+      <div class="internal">社内用：他社の見積情報を含みます。交渉相手には渡さないでください。</div>
+      <dl id="figures"></dl>
+      <ul id="notices"></ul>
+      <p id="status" class="hint" role="status"></p>
+      <article id="doc"></article>
+      <p id="aliases" class="hint"></p>
+      <div class="row actions">
+        <button type="button" id="copy">コピー</button>
+        <button type="button" id="download">Markdownで保存</button>
+        <button type="button" id="to-record">交渉結果を記録する</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="view-records" class="records" hidden>
+  <section>
+    <h2>交渉記録</h2>
+    <p class="hint">カテゴリか品目が一致する記録を、提案づくりで参照します。</p>
+    <div id="record-list"></div>
+  </section>
+  <form id="record-form" novalidate>
+    <fieldset>
+      <legend>記録を追加</legend>
+      <label class="wide">案件名（必須）<input name="title"></label>
+      <label>カテゴリ<input name="category" list="categories"></label>
+      <label>品目（必須）<input name="item"></label>
+      <label>取引先（必須）<input name="supplier"></label>
+      <label>時期<input name="period" placeholder="2026年12月"></label>
+      <label>当初見積（円・必須）<input name="initial" inputmode="numeric" class="num"></label>
+      <label>最終金額（円・必須）<input name="final" inputmode="numeric" class="num"></label>
+      <label class="wide">交渉材料（必須）<textarea name="levers" rows="2"></textarea></label>
+      <label class="wide">経緯<textarea name="history" rows="2"></textarea></label>
+      <label class="wide">結果<textarea name="result" rows="2"></textarea></label>
+    </fieldset>
+    <button type="submit" class="primary">記録を保存</button>
+    <p id="record-message" role="status"></p>
+  </form>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
